@@ -1,0 +1,66 @@
+IMPLEMENTACION - GALERIA DE TIRO
+
+Objetivo de esta iteracion
+- Agregar puntuacion por tipo de objetivo.
+- Agregar vida del jugador (100 HP).
+- Agregar enemigos con dano por contacto.
+- Terminar partida por victoria (sin objetivos) o derrota (vida en 0).
+
+Scripts agregados
+- Assets/Scripts/Game/ScoreManager.cs
+- Assets/Scripts/Player/PlayerHealth.cs
+- Assets/Scripts/Targets/TargetDummy.cs
+- Assets/Scripts/Enemies/EnemyContactDamage.cs
+- Assets/Scripts/UI/HUDManager.cs
+- Assets/Scripts/UI/GameEndActions.cs
+
+Scripts modificados
+- Assets/Scripts/GameController.cs
+- Assets/Scripts/Weapons/HandGunFire.cs
+- Assets/Scripts/Weapons/PistolAmmoCollect.cs
+
+Montaje en escena 01 Galeria de tiro
+1) Crear objeto GameManager y agregar:
+   - GameController
+   - ScoreManager
+2) En GameController:
+   - autoFindTargets = true
+   - disableOnGameEnd: arrastrar HandGunFire (y opcionalmente FirstPersonController)
+3) Jugador:
+   - Agregar PlayerHealth al objeto raiz del jugador
+4) Arma (objeto con HandGunFire):
+   - Asignar shootCamera (Main Camera)
+   - Ajustar fireRange (ej. 200)
+   - targetDamage = 1
+5) Objetivos (dianas):
+   - Agregar TargetDummy a cada diana
+   - Configurar pointValue por tipo:
+     - Tipo A: 10
+     - Tipo B: 25
+     - Tipo C: 50
+   - hitPoints = 1 (o mas si quieres)
+6) Enemigos de contacto:
+   - Crear/encontrar objeto enemigo con Collider (Trigger o normal)
+   - Agregar EnemyContactDamage
+   - Ajustar damagePerTick y tickInterval
+7) HUD:
+   - Crear/usar Canvas
+   - Crear textos TMP para Score, Vida y Objetivos
+   - Crear panel final (inactivo por defecto) con titulo y resumen
+   - Agregar HUDManager a un objeto UI y asignar referencias
+8) Botones de panel final (opcional):
+   - Agregar GameEndActions a objeto UI
+   - Boton Reintentar -> GameEndActions.RestartScene
+   - Boton Salir -> GameEndActions.QuitGame
+
+Pruebas recomendadas
+- Impactar dianas de distintos tipos y validar puntos 10/25/50.
+- Verificar que la diana se destruye al impacto.
+- Chocar con enemigo y confirmar reduccion gradual de HP.
+- HP = 0 -> panel de Derrota.
+- Eliminar todas las dianas -> panel de Victoria.
+
+Justificacion tecnica breve
+- Se reutilizo el sistema de disparo y municion ya existente para no romper jugabilidad base.
+- El impacto se resolvio con raycast desde la camara para precision de FPS.
+- Se separaron responsabilidades en scripts pequenos (salud, score, objetivos, UI) para facilitar mantenimiento y escalado a nivel boss en la siguiente iteracion.

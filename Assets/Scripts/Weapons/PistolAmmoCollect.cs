@@ -6,6 +6,11 @@ public class PistolAmmoCollect : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        if (other.GetComponent<PlayerHealth>() == null && other.GetComponentInParent<PlayerHealth>() == null)
+        {
+            return;
+        }
+
         this.gameObject.GetComponent<BoxCollider>().enabled = false;
         ammoCollect.Play();
         GlobalAmmo.handgunAmmoCount += 10;
